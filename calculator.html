@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h2 {
+            color: #333;
+        }
+        .calculator {
+            display: inline-block;
+            padding: 20px;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 220px;
+            height: 35px;
+            text-align: right;
+            margin: 8px 0;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding-right: 10px;
+        }
+        button {
+            width: 60px;
+            height: 40px;
+            margin: 5px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            background: #ff00d4;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0098b3;
+        }
+    </style>
+<body>
+    <h2>Calculator</h2>
+    <input type="text" id="num1" placeholder="Enter first number"><br>
+    <input type="text" id="num2" placeholder="Enter second number"><br>
+    <input type="text" id="result" placeholder="Result" readonly><br>
+    <input type="text" id="username" placeholder="Enter username"><br>
+    <input type="text" id="password" placeholder="Enter password"><br><br>
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">*</button>
+    <button onclick="calculate('/')">/</button>
+
+    <script>
+        function calculate(operator){
+            let a = parseFloat(document.getElementById("num1").value);
+            let b = parseFloat(document.getElementById("num2").value);
+            let result;
+            switch(operator){
+                case '+': result = a + b; break;
+                case '-': result = a - b; break;
+                case '*': result = a * b; break;
+                case '/': result = b !== 0 ? a / b : "Error"; break;
+            }
+            document.getElementById("result").value = result;
+        }
+    </script>
+</body>
+</html>
+</head>
+<body>
